@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "luckyclover:item/fleafclover"
+    "layer0": "trxluckyclover:item/fleafclover"
   }
 }
