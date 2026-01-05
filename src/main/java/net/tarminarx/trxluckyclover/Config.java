@@ -19,6 +19,14 @@ public class Config {
             .comment("Defines the multiplier to use per number of clover in the player's inventory.")
             .defineInRange("luckMultiplier", 1.0, 0, Double.MAX_VALUE);
 
+    public static final ModConfigSpec.BooleanValue ENABLE_LOOT_TABLE_DROPS = BUILDER
+            .comment("Whether the Four Leaf Clover should be added to loot chests (Village, Barrels, etc.)")
+            .define("enableLootTableDrops", true);
+
+    public static final ModConfigSpec.DoubleValue CLOVER_CHANCE = BUILDER
+            .comment("The chance for a Four Leaf Clover to appear in loot (0.0 to 1.0)")
+            .defineInRange("cloverLootChance", 0.7, 0.0, 1.0);
+
     public static final ModConfigSpec.BooleanValue LOG_DIRT_BLOCK = BUILDER
             .comment("Whether to log the dirt block on common setup")
             .define("logDirtBlock", true);

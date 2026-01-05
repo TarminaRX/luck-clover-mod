@@ -1,0 +1,10 @@
+{
+  "type": "trxluckyclover:add_item",
+  "conditions": [
+    {
+      "condition": "neoforge:loot_table_id_regex",
+      "regex": ".*chests/.*"
+    }
+  ],
+  "item": "trxluckyclover:fleafclover"
+}
