@@ -11,6 +11,7 @@ import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
 import net.neoforged.neoforge.common.loot.IGlobalLootModifier;
 import net.neoforged.neoforge.common.loot.LootModifier;
 import net.tarminarx.trxluckyclover.Config;
+import net.tarminarx.trxluckyclover.LuckyClover;
 
 public class AddItemModifier extends LootModifier {
     public static final MapCodec<AddItemModifier> CODEC = RecordCodecBuilder.mapCodec(instance -> codecStart(instance).and(
@@ -28,7 +29,9 @@ public class AddItemModifier extends LootModifier {
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         if (Config.ENABLE_LOOT_TABLE_DROPS.get()) {
-            if (context.getRandom().nextDouble() <= Config.CLOVER_CHANCE.get()) {
+            double randNumber = context.getRandom().nextDouble();
+            LuckyClover.LOGGER.debug("Generated clover with chance {}", randNumber);
+            if (randNumber <= Config.CLOVER_CHANCE.get()) {
                 generatedLoot.add(new ItemStack(item));
             }
         }
