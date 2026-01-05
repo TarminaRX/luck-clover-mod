@@ -11,6 +11,14 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
+    public static final ModConfigSpec.BooleanValue ENABLE_CLOVER_TRADE = BUILDER
+            .comment("Whether the Master Toolsmith should trade the Four Leaf Clover.")
+            .define("enableCloverTrade", true);
+
+    public static final ModConfigSpec.DoubleValue LUCK_MULTIPLIER_CLOVER = BUILDER
+            .comment("Defines the multiplier to use per number of clover in the player's inventory.")
+            .defineInRange("luckMultiplier", 1.0, 0, Double.MAX_VALUE);
+
     public static final ModConfigSpec.BooleanValue LOG_DIRT_BLOCK = BUILDER
             .comment("Whether to log the dirt block on common setup")
             .define("logDirtBlock", true);

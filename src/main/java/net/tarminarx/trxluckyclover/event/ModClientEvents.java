@@ -11,6 +11,7 @@ import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
+import net.tarminarx.trxluckyclover.Config;
 import net.tarminarx.trxluckyclover.LuckyClover;
 import net.tarminarx.trxluckyclover.item.custom.FourLeafClover;
 
@@ -37,6 +38,6 @@ public class ModClientEvents {
                             .withStyle(ChatFormatting.GREEN)
             );
         }
-        event.getToolTip().add(Component.translatable("tooltip." + LuckyClover.MOD_ID + ".fleafclover.description"));
+        event.getToolTip().add(Component.translatable("tooltip." + LuckyClover.MOD_ID + ".fleafclover.description", Config.LUCK_MULTIPLIER_CLOVER.get()));
     }
 }

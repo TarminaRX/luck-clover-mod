@@ -14,6 +14,7 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.neoforged.neoforge.event.village.VillagerTradesEvent;
+import net.tarminarx.trxluckyclover.Config;
 import net.tarminarx.trxluckyclover.LuckyClover;
 import net.tarminarx.trxluckyclover.item.ModItems;
 import net.tarminarx.trxluckyclover.item.custom.FourLeafClover;
@@ -24,7 +25,7 @@ import java.util.List;
 public class ModEvents {
     @SubscribeEvent
     public static void addCustomTrades(VillagerTradesEvent event) {
-        if (event.getType() == VillagerProfession.TOOLSMITH) {
+        if (Config.ENABLE_CLOVER_TRADE.get() && event.getType() == VillagerProfession.TOOLSMITH) {
             List<VillagerTrades.ItemListing> trades = event.getTrades().get(5);
 
             trades.add((merchant, random) -> new MerchantOffer(
@@ -42,12 +43,12 @@ public class ModEvents {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
 
-        if (player.level().isClientSide());
+        if (player.level().isClientSide()) return;
 
-        int cloverCount = 0;
+        double cloverCount = 0;
         for (ItemStack itemStack : player.getInventory().items) {
             if (itemStack.getItem() instanceof FourLeafClover) {
-                cloverCount += itemStack.getCount();
+                cloverCount += Config.LUCK_MULTIPLIER_CLOVER.get() * (double) itemStack.getCount();
             }
         }
         AttributeInstance luckAttribute = player.getAttribute(Attributes.LUCK);
