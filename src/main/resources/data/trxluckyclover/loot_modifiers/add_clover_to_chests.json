@@ -3,7 +3,7 @@
   "conditions": [
     {
       "condition": "neoforge:loot_table_id",
-      "regex": "#chests"
+      "loot_table_id": "#chests"
     }
   ],
   "item": "trxluckyclover:fleafclover"
