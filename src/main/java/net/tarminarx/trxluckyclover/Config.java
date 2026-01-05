@@ -1,4 +1,4 @@
-package net.tarminarx.luckyclover;
+package net.tarminarx.trxluckyclover;
 
 import java.util.List;
 

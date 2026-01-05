@@ -1,11 +1,11 @@
-package net.tarminarx.luckyclover.item;
+package net.tarminarx.trxluckyclover.item;
 
 import net.minecraft.world.item.Item;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.tarminarx.luckyclover.LuckyClover;
-import net.tarminarx.luckyclover.item.custom.FourLeafClover;
+import net.tarminarx.trxluckyclover.LuckyClover;
+import net.tarminarx.trxluckyclover.item.custom.FourLeafClover;
 
 public class ModItems {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LuckyClover.MOD_ID);

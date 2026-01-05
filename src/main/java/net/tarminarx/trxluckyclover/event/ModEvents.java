@@ -1,4 +1,4 @@
-package net.tarminarx.luckyclover.event;
+package net.tarminarx.trxluckyclover.event;
 
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -8,8 +8,8 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
-import net.tarminarx.luckyclover.LuckyClover;
-import net.tarminarx.luckyclover.item.custom.FourLeafClover;
+import net.tarminarx.trxluckyclover.LuckyClover;
+import net.tarminarx.trxluckyclover.item.custom.FourLeafClover;
 
 @EventBusSubscriber(modid = LuckyClover.MOD_ID)
 public class ModEvents {

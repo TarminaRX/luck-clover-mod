@@ -1,8 +1,7 @@
-package net.tarminarx.luckyclover;
+package net.tarminarx.trxluckyclover;
 
-import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.tarminarx.luckyclover.item.ModItems;
+import net.tarminarx.trxluckyclover.item.ModItems;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 
