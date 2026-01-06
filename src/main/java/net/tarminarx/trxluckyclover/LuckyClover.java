@@ -36,11 +36,6 @@ public class LuckyClover {
     public static final String MOD_ID = "trxluckyclover";
     // Directly reference a slf4j logger
     public static final Logger LOGGER = LogUtils.getLogger();
-    public static final DeferredRegister<MapCodec<? extends IGlobalLootModifier>> LOOT_MODIFIER_SERIALIZERS =
-            DeferredRegister.create(NeoForgeRegistries.Keys.GLOBAL_LOOT_MODIFIER_SERIALIZERS, MOD_ID);
-
-    public static final DeferredHolder<MapCodec<? extends IGlobalLootModifier>, MapCodec<AddItemModifier>> ADD_ITEM =
-            LOOT_MODIFIER_SERIALIZERS.register("add_item", () -> AddItemModifier.CODEC);
 
     public LuckyClover(@NotNull IEventBus modEventBus, ModContainer modContainer) {
         // Register the commonSetup method for modloading
@@ -50,7 +45,7 @@ public class LuckyClover {
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
         ModItems.register(modEventBus);
-        LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
+        ModLootConditions.LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
         ModLootConditions.LOOT_CONDITIONS.register(modEventBus);
 
         // Register the item to a creative tab
