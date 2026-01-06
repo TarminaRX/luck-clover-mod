@@ -33,6 +33,13 @@ public class AddItemModifier extends LootModifier {
     @Override
     protected ObjectArrayList<ItemStack> doApply(ObjectArrayList<ItemStack> generatedLoot, LootContext context) {
         if (Config.ENABLE_LOOT_TABLE_DROPS.get()) {
+            for (ItemStack stack : generatedLoot) {
+                if (stack.is(item)) {
+//                    stack.grow(context.getRandom().nextInt(3) + 1);
+                    return generatedLoot;
+                }
+            }
+
             double randNumber = context.getRandom().nextDouble();
 
             double baseChance = Config.CLOVER_CHANCE.get();
@@ -49,19 +56,7 @@ public class AddItemModifier extends LootModifier {
             LuckyClover.LOGGER.info("Generated clover with chance {}", randNumber);
             if (randNumber <= finalChance) {
                 int count = context.getRandom().nextInt(3) + 1;
-                boolean found = false;
-                for (ItemStack stack : generatedLoot) {
-                    if (stack.is(item)) {
-                        found = true;
-                        stack.grow(count);
-                        break;
-                    }
-                }
-
-                if (!found) {
-                    generatedLoot.add(new ItemStack(item, count));
-                }
-                // generatedLoot.add(new ItemStack(item, count));
+                generatedLoot.add(new ItemStack(item, count));
             }
         }
         return generatedLoot;
