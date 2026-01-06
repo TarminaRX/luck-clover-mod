@@ -24,9 +24,22 @@ public class ChestLootTableCondition implements LootItemCondition {
     public boolean test(LootContext context) {
         ResourceLocation tableId = context.getQueriedLootTableId();
         String path = tableId.getPath();
+        String namespace = tableId.getNamespace();
 
-        return path.contains("chest") ||
-                path.contains("loot") ||
-                path.contains("treasure");
+        if (path.startsWith("chests/")) {
+            return true;
+        }
+
+        if (namespace.equals("lootr")) {
+            return true;
+        }
+
+        if (path.contains("chest") ||
+                path.contains("treasure") ||
+                path.contains("loot")) {
+            return true;
+        }
+
+        return false;
     }
 }
