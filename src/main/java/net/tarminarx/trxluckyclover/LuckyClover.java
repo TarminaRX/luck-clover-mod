@@ -8,6 +8,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.tarminarx.trxluckyclover.item.ModItems;
 import net.tarminarx.trxluckyclover.loot.AddItemModifier;
+import net.tarminarx.trxluckyclover.loot.ModLootConditions;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 
@@ -50,6 +51,7 @@ public class LuckyClover {
         NeoForge.EVENT_BUS.register(this);
         ModItems.register(modEventBus);
         LOOT_MODIFIER_SERIALIZERS.register(modEventBus);
+        ModLootConditions.LOOT_CONDITIONS.register(modEventBus);
 
         // Register the item to a creative tab
         modEventBus.addListener(this::addCreative);
