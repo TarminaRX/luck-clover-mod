@@ -49,7 +49,19 @@ public class AddItemModifier extends LootModifier {
             LuckyClover.LOGGER.info("Generated clover with chance {}", randNumber);
             if (randNumber <= finalChance) {
                 int count = context.getRandom().nextInt(3) + 1;
-                generatedLoot.add(new ItemStack(item, count));
+                boolean found = false;
+                for (ItemStack stack : generatedLoot) {
+                    if (stack.is(item)) {
+                        found = true;
+                        stack.grow(count);
+                        break;
+                    }
+                }
+
+                if (!found) {
+                    generatedLoot.add(new ItemStack(item, count));
+                }
+                // generatedLoot.add(new ItemStack(item, count));
             }
         }
         return generatedLoot;
