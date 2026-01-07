@@ -18,6 +18,11 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
+      - name: Checkout repository (needed for git tag/push)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - name: Download artifacts from last successful build on main
         uses: dawidd6/action-download-artifact@v6
         with:
