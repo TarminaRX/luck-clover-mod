@@ -12,15 +12,15 @@ public class Config {
     private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
     public static final ModConfigSpec.BooleanValue ENABLE_CLOVER_TRADE = BUILDER
-            .comment("Whether the Master Toolsmith should trade the Four Leaf Clover.")
+            .comment("Whether the Master Cleric should trade the Four Leaf Clover.")
             .define("enableCloverTrade", true);
 
     public static final ModConfigSpec.ConfigValue<? extends String> TRADE_ITEM = BUILDER
-            .comment("The item to use as a cost for the trade in the Master Toolsmith's trade.")
+            .comment("The item to use as a cost for the trade in the Master Cleric's trade.")
             .define("tradeItem", "minecraft:emerald", Config::validateItemName);
 
     public static final ModConfigSpec.IntValue TRADE_ITEM_COUNT = BUILDER
-            .comment("The number of items required for the trade in the Master Toolsmith's trade.")
+            .comment("The number of items required for the trade in the Master Cleric's trade.")
             .defineInRange("tradeItemCount", 50, 1, Integer.MAX_VALUE);
 
     public static final ModConfigSpec.DoubleValue LUCK_MULTIPLIER_CLOVER = BUILDER

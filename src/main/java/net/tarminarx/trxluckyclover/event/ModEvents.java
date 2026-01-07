@@ -28,7 +28,7 @@ import java.util.List;
 public class ModEvents {
     @SubscribeEvent
     public static void addCustomTrades(VillagerTradesEvent event) {
-        if (Config.ENABLE_CLOVER_TRADE.get() && event.getType() == VillagerProfession.TOOLSMITH) {
+        if (Config.ENABLE_CLOVER_TRADE.get() && event.getType() == VillagerProfession.CLERIC) {
             List<VillagerTrades.ItemListing> trades = event.getTrades().get(5);
 
             trades.add((merchant, random) -> {
