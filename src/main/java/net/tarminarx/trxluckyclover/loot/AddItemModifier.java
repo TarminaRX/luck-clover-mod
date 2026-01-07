@@ -42,23 +42,13 @@ public class AddItemModifier extends LootModifier {
             if (entity instanceof Player player) {
                 double luck = player.getAttributeValue(Attributes.LUCK);
                 if (luck > 0) {
-                    finalChance = Math.min(finalChance + (luck * 0.01), 1.0);
+                    finalChance = Math.min(finalChance + (luck * Config.LOOT_LUCK_MULTIPLIER.get()), 1.0);
                 }
             }
 
-//            LuckyClover.LOGGER.info("Generated clover with chance {}", randNumber);
             if (randNumber <= finalChance) {
-                int count = context.getRandom().nextInt(9) + 1;
+                int count = context.getRandom().nextInt(Config.MAX_CLOVER_IN_LOOT.get()) + 1;
                 generatedLoot.add(new ItemStack(item, count));
-                /*for (ItemStack stack : generatedLoot) {
-                    if (stack.is(item)) {
-                        int space = stack.getMaxStackSize() - stack.getCount();
-                        if (space > 0) {
-                            stack.setCount(Math.min(count, space));
-                        }
-                        break;
-                    }
-                }*/
             }
         }
         return generatedLoot;

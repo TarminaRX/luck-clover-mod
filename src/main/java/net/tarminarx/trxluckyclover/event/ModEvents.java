@@ -1,11 +1,14 @@
 package net.tarminarx.trxluckyclover.event;
 
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.npc.VillagerProfession;
 import net.minecraft.world.entity.npc.VillagerTrades;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.trading.ItemCost;
@@ -28,13 +31,19 @@ public class ModEvents {
         if (Config.ENABLE_CLOVER_TRADE.get() && event.getType() == VillagerProfession.TOOLSMITH) {
             List<VillagerTrades.ItemListing> trades = event.getTrades().get(5);
 
-            trades.add((merchant, random) -> new MerchantOffer(
-                    new ItemCost(Items.EMERALD, 50),
+            trades.add((merchant, random) -> {
+                Item configuredItem = BuiltInRegistries.ITEM
+                        .getOptional(ResourceLocation.parse(Config.TRADE_ITEM.get()))
+                        .orElse(Items.EMERALD);
+
+                return new MerchantOffer(
+                    new ItemCost(configuredItem, Config.TRADE_ITEM_COUNT.get()),
                     new ItemStack(ModItems.LEAFCLOVER.get(), 1),
-                    12,
+                    10,
                     30,
                     0.05f
-            ));
+                );
+            });
         }
     }
 
