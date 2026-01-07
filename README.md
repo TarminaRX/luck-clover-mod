@@ -55,7 +55,7 @@ The mod includes extensive configuration options. After running the game once, e
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/yourusername/luck-clover-mod.git
+   git clone https://github.com/TarminaRX/luck-clover-mod.git
    cd luck-clover-mod
    ```
 
@@ -83,9 +83,12 @@ The mod includes extensive configuration options. After running the game once, e
 
 ## License
 
-This project is licensed under the MIT License. See the `TEMPLATE_LICENSE.txt` file for details.
+This project is licensed under the MIT License. See the `LICENSE.txt` file for details.
 
 ## Credits
+
+- [KazekiPixels](https://mcmodels.net/vendors/195/kazekipixels) - For the four-leaf clover texture.
+- [JrDemiurge](https://modrinth.com/user/JrDemiurge) - for the original mod idea.
 
 <!-- Add your citations and credits here -->
 

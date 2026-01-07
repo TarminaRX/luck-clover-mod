@@ -33,7 +33,7 @@ public class Config {
 
     public static final ModConfigSpec.DoubleValue CLOVER_CHANCE = BUILDER
             .comment("The chance for a Four Leaf Clover to appear in loot (0.0 to 1.0)")
-            .defineInRange("cloverLootChance", 0.7, 0.0, 1.0);
+            .defineInRange("cloverLootChance", 0.1, 0.0, 1.0);
 
     public static final ModConfigSpec.DoubleValue LOOT_LUCK_MULTIPLIER = BUILDER
             .comment("Defines the multiplier to use per number of clover in the player's inventory for loot chests")
